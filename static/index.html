@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#192c31" />
+    <title>MAG · Контроль остатков</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div><strong>MAG</strong><small>Операционный центр</small></div>
+        </div>
+        <div class="nav-section">Рабочее пространство</div>
+        <nav>
+          <button id="nav-stock" data-screen="stock">
+            <span class="nav-symbol" aria-hidden="true">▤</span>Контроль
+            остатков</button
+          ><button id="nav-audit" data-screen="audit">
+            <span class="nav-symbol" aria-hidden="true">☷</span>Сверка и журнал
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="online"><i></i>Локальный интерфейс</div>
+          <span>Wildberries · Ozon</span>
+        </div>
+      </aside>
+      <main>
+        <header>
+          <span
+            >Маркетплейсы <b>/</b>
+            <strong id="crumb">Контроль остатков</strong></span
+          ><span class="mode" id="mode"></span>
+        </header>
+        <div class="content">
+          <section class="heading">
+            <div>
+              <div class="eyebrow" id="eyebrow">Планирование поставок</div>
+              <h1 id="title">Остатки и пополнение</h1>
+              <p id="subtitle"></p>
+            </div>
+            <button class="date-btn" id="date-opener">
+              <span aria-hidden="true">▦</span><strong id="as-of">—</strong
+              ><span aria-hidden="true">⌄</span>
+            </button>
+          </section>
+          <div id="screen"><p>Загрузка данных…</p></div>
+        </div>
+      </main>
+    </div>
+    <dialog id="drawer">
+      <div class="dialog-head">
+        <span class="eyebrow">Карточка SKU</span
+        ><button class="close" aria-label="Закрыть">×</button>
+      </div>
+      <div id="drawer-body"></div>
+    </dialog>
+    <dialog id="date-dialog">
+      <div class="dialog-head">
+        <h2>Дата расчёта</h2>
+        <button class="close" aria-label="Закрыть">×</button>
+      </div>
+      <form id="day-form">
+        <label
+          >Снимок на начало дня<input type="date" name="day" required
+        /></label>
+        <p class="muted">
+          Продажи учитываются за семь полных дней перед этой датой.
+        </p>
+        <button class="primary">Применить дату</button>
+      </form>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <input id="file-picker" type="file" accept=".csv,text/csv" hidden />
+  </body>
+</html>
